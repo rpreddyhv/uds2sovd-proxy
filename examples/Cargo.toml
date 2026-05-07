@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 The Contributors to Eclipse OpenSOVD (see CONTRIBUTORS)
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+
+[package]
+name = "proxy-examples"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "Runnable examples showing how to wire custom DiagHandler backends into the DoIP server."
+homepage.workspace = true
+license.workspace = true
+
+# Each example is a standalone binary.  Run with:
+#   cargo run -p proxy-examples --bin custom_diag_handler
+[[bin]]
+name = "custom_diag_handler"
+path = "custom_diag_handler.rs"
+
+[dependencies]
+uds = { workspace = true }
+doip      = { workspace = true }
+async-trait = { workspace = true }
+tokio     = { workspace = true, features = ["full"] }
+tracing   = { workspace = true, features = ["std"] }
+tracing-subscriber = { workspace = true, features = ["env-filter", "fmt"] }
+
+[lints]
+workspace = true
